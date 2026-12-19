@@ -16,7 +16,8 @@
     "@photo-sphere-viewer/core": "^5.15.1",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.1",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20"

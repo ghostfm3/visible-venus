@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="ボルタちゃんの部屋 | Sasaki Blog" description="ちいさな雷ねこ、ボルタちゃんと遊べる部屋。頭をなでたり、肉球にタッチしたりしてみてね。">
+  <section class="volta" aria-labelledby="room-title">
+    <h1 id="room-title"><span aria-hidden="true">✦</span>ボルタちゃんの部屋<span aria-hidden="true">✦</span></h1>
+    <p id="hint">頭をなでたり、耳や肉球をタッチしてみてね。</p>
+    <div class="game">
+      <div id="stage">
+        <svg id="electric" viewBox="0 0 400 400" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linejoin="round">
+            <path stroke-width="2.4" d="m145 80-33-21 4 17-38-25 9 18-37-14m64 226-43-12 10-11-48-13 17-7-34-13m265 37 44 8-9-13 38 3-3-10 54-4M257 85l20-22 4 12 30-32 4 10 25-15"/>
+            <path d="m86 70-32 6-4 8-22-1m19 164-12 14-10-3-10 8m302-8 18 20 11-4 16 13M311 43l-5-10 16-13"/>
+          </g>
+        </svg>
+        <div class="shadow"></div>
+        <img id="portrait" src="/volta/volta.webp" alt="" draggable="false" width="816" height="816" />
+        <canvas aria-label="青い雷ねこ、ボルタちゃん。下のボタンからも遊べます。" aria-describedby="hint"></canvas>
+        <div class="friendship" role="meter" aria-label="なかよし度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <span>なかよし</span>
+          <div aria-hidden="true">{Array.from({ length: 5 }, () => <svg viewBox="0 0 24 24"><path d="M12 21C-7 8 6 -1 12 6C18 -1 31 8 12 21Z"/></svg>)}</div>
+        </div>
+        <button id="sound" type="button" aria-label="効果音" aria-pressed="false" title="効果音のオン・オフ">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/>
+            <path class="mute" d="m16 10 5 5m0-5-5 5"/>
+            <path class="audible" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+          </svg>
+        </button>
+        <output id="speech" aria-live="polite"></output>
+        <div id="particles" aria-hidden="true"></div>
+      </div>
+      <div class="controls" role="group" aria-label="ボルタちゃんと遊ぶ">
+        <button type="button" data-action="pet">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 15V8a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v10l2-2a1.8 1.8 0 0 1 3 2l-4 6c-3 4-13 3-13-7Z"/><path d="M2 5v5m20-7v5"/></svg>
+          なでなで
+        </button>
+        <button type="button" data-action="wave">
+          <svg viewBox="0 0 26 26" aria-hidden="true" class="paw">
+            <ellipse cx="4" cy="11" rx="2.7" ry="3.6"/><ellipse cx="10" cy="6" rx="2.8" ry="3.8"/><ellipse cx="17" cy="6" rx="2.8" ry="3.8"/><ellipse cx="22" cy="12" rx="2.7" ry="3.6"/>
+            <path d="M6 17q7-12 14 0c5 8-3 7-7 5-4 2-12 3-7-5Z"/>
+          </svg>
+          おて
+        </button>
+        <button type="button" data-action="jump">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#ffd685" d="M14 2 5 15h7l-1 9 10-14h-8Z"/><path d="M4 4v5m-2.5-2.5h5M21 17v5m-2.5-2.5h5"/></svg>
+          ジャンプ
+        </button>
+      </div>
+    </div>
+    <p id="notice" role="status"></p>
+    <noscript>遊ぶにはJavaScriptを有効にしてください。</noscript>
+  </section>
+</Layout>
+<script>
+  import { startRoom } from "../lib/volta.js";
+  startRoom();
+</script>
+<style>
+  :global(main:has(.volta)) { max-width: 57rem; padding-block: clamp(1rem, 2.8vh, 2.6rem); }
+  .volta { text-align: center; font-family: var(--font-hand); color: #faf6ef; }
+  h1 { display:flex; align-items:center; justify-content:center; gap:.65em; font-size:clamp(1.48rem,4.5vw,2.22rem); letter-spacing:.05em; line-height:1.4; }
+  h1 span { font-size:.55em; color:#f8d18d; }
+  #hint, #notice { margin:.45rem 0 1.35rem; font-size:clamp(.87rem,2vw,1.05rem); color:#dedee7; }
+  #notice:empty {display:none}
+  .game { border-radius:22px; overflow:hidden; border:1px solid #68759b; background:#14192e; box-shadow:0 13px 34px #06071554; }
+  #stage { position:relative; isolation:isolate; aspect-ratio:900/510; background:#0d1632; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  #stage::before {content:"";position:absolute;inset:0; background:url(/volta/room.svg) center / cover no-repeat;}
+  .shadow { position:absolute; bottom:10.9%; left:50%; transform:translateX(-50%);width:30%;height:6%; background:radial-gradient(ellipse,#060921e6,transparent 70%);}
+  #portrait,canvas,#electric { position:absolute;left:50%;bottom:9.5%;transform:translateX(-50%);height:90%;width:auto;aspect-ratio:1;max-width:none; }
+  #electric {opacity:0;color:#b9faff;filter:drop-shadow(0 0 3px #5ee4ff) drop-shadow(0 0 5px #1e62ff);pointer-events:none}
+  canvas {cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+  canvas:active {cursor:grabbing}
+  #portrait {pointer-events:none;filter:drop-shadow(0 0 10px #6094ff7a)}
+  .friendship,#sound { position:absolute; top:16px; background:#0a112bcf; border:1px solid #a2baf871; border-radius:25px;display:flex;align-items:center;height:40px; }
+  .friendship {left:16px;gap:10px;padding:0 15px;font-size:.88rem;}
+  .friendship div {display:flex;gap:3px}
+  .friendship svg {width:17px;fill:#47476a;stroke:#9996b9;stroke-width:1.25}
+  .friendship .on {fill:#ff97b5;stroke:#ffb8c6;filter:drop-shadow(0 0 4px #ff85a470)}
+  button { cursor:pointer; touch-action:manipulation; }
+  button:focus-visible {outline:3px solid #71e1ff;outline-offset:3px}
+  button svg {width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  #sound { right:16px; width:40px; justify-content:center; }
+  #sound[hidden]{display:none}
+  #sound:hover {background:#394475}
+  #sound svg {width:21px}
+  [aria-pressed=true] .mute,[aria-pressed=false] .audible {display:none}
+  #speech { position:absolute;pointer-events:none;left:68%;top:32%;padding:.55em 1.05em;background:#fff6e2;color:#24243f;box-shadow:0 4px 12px #0003;border-radius:20px;font-weight:600;font-size:clamp(.95rem,2.3vw,1.23rem);transform:rotate(4deg); }
+  #speech::after {content:"";position:absolute;bottom:-7px;left:10px;border:9px solid transparent;border-left-color:#fff6e2;transform:rotate(19deg)}
+  #speech:empty {display:none}
+  #particles {position:absolute;inset:0;pointer-events:none}
+  .controls {display:flex;justify-content:center;padding:17px;gap:14px;border-top:1px solid #62668480;background:linear-gradient(#232843,#181d35)}
+  .controls button {display:flex;justify-content:center;align-items:center;gap:.56em;min-height:49px;flex:1;max-width:175px;border-radius:15px;background:#edf2ff;color:#202d50;box-shadow:0 3px #8694bb;font-size:1.1rem;font-weight:bold;transition:.15s}
+  .controls button:hover {background:#fff7e0;transform:translateY(-2px)}
+  .controls button:active,.controls button.playing {transform:translateY(2px);box-shadow:0 1px #8694bb;background:#fce6bd}
+  .controls button svg {color:#334675;fill:#a8cdff}
+  .controls button .paw {fill:#648ac9;stroke:none}
+  @media(max-width:660px){
+    :global(main:has(.volta)){padding-inline:12px}
+    #stage{aspect-ratio:1.06}
+    #stage::before{background-size:118% 100%}
+    .controls{gap:8px;padding:13px 9px 16px}
+    .controls button{gap:.24em;font-size:clamp(.8rem,3.5vw,1rem);border-radius:11px;min-height:46px;}
+    .controls button svg{width:1.32em}
+    #sound,.friendship{top:9px;height:36px}
+    .friendship{left:9px;padding:0 9px}
+    .friendship span{display:none}
+    .friendship svg{width:14px}
+    #sound{right:9px;width:36px}
+    #speech{left:auto;right:3%;top:24%;font-size:.88rem}
+    #hint{margin-bottom:1rem}
+  }
+  @media(max-height:800px) and (min-width:800px){:global(main:has(.volta)){max-width:50rem} #hint{margin-bottom:.9rem}}
+  @media(prefers-reduced-motion:reduce){.controls button{transition:none}}
+</style>
